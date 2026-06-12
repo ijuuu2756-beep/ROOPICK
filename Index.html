@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOPICK - 루픽</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #0a0a0a;
+            min-height: 100vh;
+        }
+
+        /* ===== 헤더 ===== */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f2a2a 100%);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d3748;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        /* ===== 탭 네비게이션 ===== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #2d3748;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 16px;
+            border: 1px solid #2d3748;
+            background: transparent;
+            color: #a0aec0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .tab-btn.active {
+            background: #10b981;
+            color: #000;
+            border-color: #10b981;
+        }
+
+        /* ===== 콘텐츠 ===== */
+        .content {
+            padding: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== 히어로 배너 ===== */
+        .hero {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .hero h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: #000;
+            color: #10b981;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== 그리드 카드 ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            border-color: #10b981;
+            background: #1f2f2f;
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: #a0aec0;
+        }
+
+        /* ===== 상품 카드 ===== */
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            border: 1px solid #2d3748;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1a3a3a 0%, #0f2a2a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: rgba(16, 185, 129, 0.2);
+            color: #d1fae5;
+            font-size: 10px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 8px;
+            font-size: 11px;
+            color: #a0aec0;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #2d3748;
+            background: transparent;
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-small.buy {
+            background: #10b981;
+            color: #000;
+            border-color: #10b981;
+        }
+
+        .btn-small:hover {
+            border-color: #10b981;
+        }
+
+        /* ===== 대시보드 ===== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #a0aec0;
+        }
+
+        /* ===== 타임라인 ===== */
+        .timeline {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .timeline-text {
+            flex: 1;
+            font-size: 12px;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .timeline-time {
+            font-size: 10px;
+            color: #a0aec0;
+        }
+
+        /* ===== AI 스튜디오 ===== */
+        .studio-box {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .studio-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-secondary {
+            padding: 10px;
+            background: #0f0f0f;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #10b981;
+        }
+
+        .canvas-preview {
+            background: linear-gradient(135deg, #0f2a2a 0%, #1a3a3a 100%);
+            border: 2px dashed #10b981;
+            border-radius: 10px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .canvas-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .canvas-text {
+            font-size: 11px;
+            color: #a0aec0;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            background: #0f0f0f;
+            border: 1px solid #2d3748;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .input-field::placeholder {
+            color: #6b7280;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: #10b981;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* ===== 옷장 그리드 ===== */
+        .wardrobe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .wardrobe-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a3a3a 0%, #0f2a2a 100%);
+            border-radius: 10px;
+            border: 1px solid #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .wardrobe-item:hover {
+            border-color: #10b981;
+            transform: scale(1.05);
+        }
+
+        .wardrobe-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #10b981;
+            color: #000;
+            font-size: 9px;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* ===== 프로필 ===== */
+        .profile-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-desc {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        /* ===== 포인트 섹션 ===== */
+        .points-box {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .points-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .points-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #2d3748;
+            font-size: 12px;
+        }
+
+        .points-row:last-child {
+            border-bottom: none;
+        }
+
+        .points-label {
+            color: #a0aec0;
+        }
+
+        .points-value {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* ===== 리워드 그리드 ===== */
+        .reward-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .reward-card {
+            background: #1a1a1a;
+            border: 1px solid #2d3748;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reward-card:hover {
+            border-color: #10b981;
+            background: #1f2f2f;
+        }
+
+        .reward-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .reward-name {
+            font-size: 10px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .reward-points {
+            font-size: 11px;
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        /* ===== 바텀 네비게이션 ===== */
+        .bottom-nav {
+            background: linear-gradient(180deg, transparent, #0a0a0a);
+            border-top: 1px solid #2d3748;
+            padding: 12px 0 16px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            z-index: 99;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: #6b7280;
+            transition: all 0.3s;
+            font-size: 10px;
+        }
+
+        .nav-item.active {
+            color: #10b981;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .bottom-space {
+            height: 80px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header">
+            <div class="logo">ROOPICK</div>
+            <div class="header-buttons">
+                <button class="icon-btn">🔔</button>
+                <button class="icon-btn">⚙️</button>
+            </div>
+        </div>
+
+        <!-- 탭 -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="show(0)">추천</button>
+            <button class="tab-btn" onclick="show(1)">수거</button>
+            <button class="tab-btn" onclick="show(2)">AI스튜디오</button>
+            <button class="tab-btn" onclick="show(3)">옷장</button>
+            <button class="tab-btn" onclick="show(4)">마이</button>
+        </div>
+
+        <!-- 콘텐츠 -->
+        <div class="content">
+
+            <!-- 섹션 1: 홈 -->
+            <div class="section show">
+                <div class="hero">
+                    <h2>오늘의 추천</h2>
+                    <p>세상에 하나 뿐인 의류를 만나보세요</p>
+                    <button class="cta-btn">지금 보기</button>
+                </div>
+
+                <div class="grid">
+                    <div class="card" onclick="alert('인기순 상품!')">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">인기순</div>
+                        <div class="card-desc">많이 찜한</div>
+                    </div>
+                    <div class="card" onclick="alert('가격순!')">
+                        <div class="card-icon">💰</div>
+                        <div class="card-title">가격순</div>
+                        <div class="card-desc">착한 가격</div>
+                    </div>
+                    <div class="card" onclick="alert('신상품!')">
+                        <div class="card-icon">✨</div>
+                        <div class="card-title">신상품</div>
+                        <div class="card-desc">방금 올라옴</div>
+                    </div>
+                    <div class="card" onclick="alert('트렌딩!')">
+                        <div class="card-icon">🔥</div>
+                        <div class="card-title">트렌딩</div>
+                        <div class="card-desc">요즘 인기</div>
+                    </div>
+                </div>
+
+                <h3>추천 상품</h3>
+
+                <div class="product-card">
+                    <div class="product-image">👕</div>
+                    <div class="product-info">
+                        <span class="badge">NEW</span>
+                        <div class="product-title">오버핏 데님 자켓 + 핑크 셔츠</div>
+                        <div class="product-meta">
+                            <span>⭐ 4.8 (24)</span>
+                            <span>업사이클</span>
+                        </div>
+                        <div class="product-price">14,500원</div>
+                        <div class="product-buttons">
+                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
+                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">👗</div>
+                    <div class="product-info">
+                        <span class="badge">트렌딩</span>
+                        <div class="product-title">우드컬러 카고 팬츠 x 크롭탑</div>
+                        <div class="product-meta">
+                            <span>⭐ 4.9 (18)</span>
+                            <span>리폼</span>
+                        </div>
+                        <div class="product-price">13,000원</div>
+                        <div class="product-buttons">
+                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
+                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-info">
+                        <span class="badge">-20%</span>
+                        <div class="product-title">러프한 우버코트 스타일</div>
+                        <div class="product-meta">
+                            <span>⭐ 4.6 (31)</span>
+                            <span>재판매</span>
+                        </div>
+                        <div class="product-price">12,000원</div>
+                        <div class="product-buttons">
+                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
+                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 섹션 2: 수거 -->
+            <div class="section">
+                <h2>수거 관리</h2>
+
+                <div class="grid">
+                    <div class="card" onclick="alert('수거 신청!')">
+                        <div class="card-icon">📦</div>
+                        <div class="card-title">수거 신청</div>
+                        <div class="card-desc">지금 시작</div>
+                    </div>
+                    <div class="card" onclick="alert('진행현황!')">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">진행 현황</div>
+                        <div class="card-desc">확인</div>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">수거 횟수</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">기부 의류</div>
+                    </div>
+                </div>
+
+                <h3>최근 수거 현황</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-text">
+                            <div class="timeline-title">✅ 수거 완료</div>
+                            <div class="timeline-time">2024.12.15 13:45</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-text">
+                            <div class="timeline-title">🚚 배송중</div>
+                            <div class="timeline-time">2024.12.15 10:20</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-text">
+                            <div class="timeline-title">📦 수거 신청</div>
+                            <div class="timeline-time">2024.12.14 18:30</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-text">
+                            <div class="timeline-title">🔍 검수중</div>
+                            <div class="timeline-time">2024.12.13 09:15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 섹션 3: AI 스튜디오 -->
+            <div class="section">
+                <h2>AI 믹스매치 스튜디오</h2>
+
+                <div class="studio-box">
+                    <div class="studio-title">🎨 새로운 디자인을 만들어보세요</div>
+                    <div class="button-row">
+                        <button class="btn-secondary" onclick="alert('내 옷을 선택하세요!')">👕 내 옷 선택</button>
+                        <button class="btn-secondary" onclick="alert('타인의 옷을 선택하세요!')">👔 타인의 옷</button>
+                    </div>
+                </div>
+
+                <div class="studio-box">
+                    <div class="studio-title">📐 완성본 미리보기</div>
+                    <div class="canvas-preview">
+                        <div class="canvas-icon">✨</div>
+                        <div class="canvas-text">옷을 선택하면 완성본이 표시됩니다</div>
+                    </div>
+                </div>
+
+                <div class="studio-box">
+                    <div class="studio-title">💭 디자인 설명</div>
+                    <textarea class="input-field" placeholder="예: 우버핏의 편안함 + 데님의 클래식함..."></textarea>
+                    <button class="btn-primary" onclick="alert('✨ AI가 디자인을 생성중입니다!')">✨ 디자인 생성</button>
+                </div>
+
+                <div class="studio-box">
+                    <div class="studio-title">📋 최근 생성한 디자인</div>
+                    <div style="font-size: 12px; color: #a0aec0; text-align: center; padding: 20px 0;">아직 생성한 디자인이 없습니다.</div>
+                </div>
+            </div>
+
+            <!-- 섹션 4: 옷장 -->
+            <div class="section">
+                <h2>나의 옷장</h2>
+
+                <div class="button-row" style="margin-bottom: 16px;">
+                    <button class="btn-secondary" style="background: #10b981; color: #000; border-color: #10b981; font-weight: 600;" onclick="alert('내가 보낸 옷')">📤 보낸 옷</button>
+                    <button class="btn-secondary" onclick="alert('공유 가능한 옷')">📥 공유 가능</button>
+                </div>
+
+                <div class="wardrobe-grid">
+                    <div class="wardrobe-item" onclick="alert('👕 옷 상세정보')">
+                        👕
+                        <div class="wardrobe-badge">검수중</div>
+                    </div>
+                    <div class="wardrobe-item" onclick="alert('👖 옷 상세정보')">
+                        👖
+                        <div class="wardrobe-badge">등록됨</div>
+                    </div>
+                    <div class="wardrobe-item" onclick="alert('🧥 옷 상세정보')">
+                        🧥
+                        <div class="wardrobe-badge">판매중</div>
+                    </div>
+                    <div class="wardrobe-item" onclick="alert('👔 옷 상세정보')">
+                        👔
+                        <div class="wardrobe-badge">검수중</div>
+                    </div>
+                    <div class="wardrobe-item" onclick="alert('👗 옷 상세정보')">
+                        👗
+                        <div class="wardrobe-badge">등록됨</div>
+                    </div>
+                    <div class="wardrobe-item" onclick="alert('🧦 옷 상세정보')">
+                        🧦
+                        <div class="wardrobe-badge">판매중</div>
+                    </div>
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">수거한 벌수</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8.5kg</div>
+                        <div class="stat-label">총 무게</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 섹션 5: 마이페이지 -->
+            <div class="section">
+                <div class="profile-box">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-name">김환경</div>
+                    <div class="profile-desc">ROOPICK 환경지킴이</div>
+                </div>
+
+                <h3>🌱 환경 기여도</h3>
+                <div class="grid" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">심은 나무</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12kg</div>
+                        <div class="stat-label">탄소 절감</div>
+                    </div>
+                </div>
+
+                <h3>💰 나의 포인트</h3>
+                <div class="points-box">
+                    <div class="points-row">
+                        <div class="points-label">가용 포인트</div>
+                        <div class="points-value">12,450원</div>
+                    </div>
+                    <div class="points-row">
+                        <div class="points-label">이번달 적립</div>
+                        <div class="points-value">+3,200원</div>
+                    </div>
+                    <div class="points-row">
+                        <div class="points-label">최근 인출</div>
+                        <div class="points-value">-5,000원</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" style="margin-bottom: 20px;" onclick="alert('💳 포인트 인출 페이지로 이동!')">💳 포인트 인출</button>
+
+                <h3>🎁 리워드 교환하기</h3>
+                <div class="reward-grid">
+                    <div class="reward-card" onclick="alert('🍗 치킨 5,000P')">
+                        <div class="reward-icon">🍗</div>
+                        <div class="reward-name">치킨</div>
+                        <div class="reward-points">5,000P</div>
+                    </div>
+                    <div class="reward-card" onclick="alert('📚 도서 8,000P')">
+                        <div class="reward-icon">📚</div>
+                        <div class="reward-name">도서</div>
+                        <div class="reward-points">8,000P</div>
+                    </div>
+                    <div class="reward-card" onclick="alert('🎬 영화 12,000P')">
+                        <div class="reward-icon">🎬</div>
+                        <div class="reward-name">영화</div>
+                        <div class="reward-points">12,000P</div>
+                    </div>
+                    <div class="reward-card" onclick="alert('🌍 기부 1,000P~')">
+                        <div class="reward-icon">🌍</div>
+                        <div class="reward-name">기부</div>
+                        <div class="reward-points">1,000P~</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-space"></div>
+    </div>
+
+    <!-- 바텀 네비게이션 -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="clickNav(0)">
+            <div class="nav-icon">🏠</div>
+            <div>홈</div>
+        </div>
+        <div class="nav-item" onclick="clickNav(1)">
+            <div class="nav-icon">📦</div>
+            <div>수거</div>
+        </div>
+        <div class="nav-item" onclick="clickNav(2)">
+            <div class="nav-icon">✨</div>
+            <div>스튜디오</div>
+        </div>
+        <div class="nav-item" onclick="clickNav(3)">
+            <div class="nav-icon">👗</div>
+            <div>옷장</div>
+        </div>
+        <div class="nav-item" onclick="clickNav(4)">
+            <div class="nav-icon">👤</div>
+            <div>마이</div>
+        </div>
+    </div>
+
+    <script>
+        function show(index) {
+            // 섹션 숨기기
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('show'));
+            // 선택된 섹션 보이기
+            document.querySelectorAll('.section')[index].classList.add('show');
+            
+            // 탭 활성화
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn')[index].classList.add('active');
+            
+            // 네비 활성화
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[index].classList.add('active');
+
+            // 스크롤 최상단
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        function clickNav(index) {
+            show(index);
+        }
+    </script>
+</body>
+</html>
