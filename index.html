@@ -1,902 +1,612 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROOPICK - 루픽</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-            background: #0a0a0a;
-            min-height: 100vh;
-        }
-
-        /* ===== 헤더 ===== */
-        .header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0f2a2a 100%);
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #2d3748;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #10b981;
-        }
-
-        .header-buttons {
-            display: flex;
-            gap: 12px;
-        }
-
-        .icon-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            cursor: pointer;
-            font-size: 18px;
-            transition: all 0.3s;
-        }
-
-        .icon-btn:hover {
-            background: #10b981;
-            border-color: #10b981;
-        }
-
-        /* ===== 탭 네비게이션 ===== */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            padding: 12px 20px;
-            background: #0a0a0a;
-            border-bottom: 1px solid #2d3748;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            padding: 8px 14px;
-            border-radius: 16px;
-            border: 1px solid #2d3748;
-            background: transparent;
-            color: #a0aec0;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.3s;
-            font-size: 13px;
-        }
-
-        .tab-btn.active {
-            background: #10b981;
-            color: #000;
-            border-color: #10b981;
-        }
-
-        /* ===== 콘텐츠 ===== */
-        .content {
-            padding: 20px;
-        }
-
-        .section {
-            display: none;
-        }
-
-        .section.show {
-            display: block;
-            animation: fadeIn 0.3s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* ===== 히어로 배너 ===== */
-        .hero {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            color: #000;
-        }
-
-        .hero h2 {
-            font-size: 26px;
-            margin-bottom: 8px;
-        }
-
-        .hero p {
-            font-size: 13px;
-            margin-bottom: 16px;
-            opacity: 0.9;
-        }
-
-        .cta-btn {
-            background: #000;
-            color: #10b981;
-            padding: 10px 16px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        /* ===== 그리드 카드 ===== */
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 16px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .card:hover {
-            border-color: #10b981;
-            background: #1f2f2f;
-            transform: translateY(-4px);
-        }
-
-        .card-icon {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .card-title {
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .card-desc {
-            font-size: 11px;
-            color: #a0aec0;
-        }
-
-        /* ===== 상품 카드 ===== */
-        .product-card {
-            background: #1a1a1a;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 14px;
-            border: 1px solid #2d3748;
-            transition: all 0.3s;
-        }
-
-        .product-card:hover {
-            border-color: #10b981;
-            box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(135deg, #1a3a3a 0%, #0f2a2a 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 56px;
-        }
-
-        .product-info {
-            padding: 12px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 3px 8px;
-            background: rgba(16, 185, 129, 0.2);
-            color: #d1fae5;
-            font-size: 10px;
-            border-radius: 4px;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        .product-title {
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .product-meta {
-            display: flex;
-            gap: 8px;
-            font-size: 11px;
-            color: #a0aec0;
-            margin-bottom: 8px;
-        }
-
-        .product-price {
-            font-size: 16px;
-            font-weight: 700;
-            color: #10b981;
-            margin-bottom: 10px;
-        }
-
-        .product-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .btn-small {
-            flex: 1;
-            padding: 8px;
-            border-radius: 6px;
-            border: 1px solid #2d3748;
-            background: transparent;
-            color: #a0aec0;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.3s;
-        }
-
-        .btn-small.buy {
-            background: #10b981;
-            color: #000;
-            border-color: #10b981;
-        }
-
-        .btn-small:hover {
-            border-color: #10b981;
-        }
-
-        /* ===== 대시보드 ===== */
-        .stat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .stat-card {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 14px;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 24px;
-            font-weight: 700;
-            color: #10b981;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 11px;
-            color: #a0aec0;
-        }
-
-        /* ===== 타임라인 ===== */
-        .timeline {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 14px;
-        }
-
-        .timeline-item {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-dot {
-            width: 10px;
-            height: 10px;
-            background: #10b981;
-            border-radius: 50%;
-            margin-top: 3px;
-            flex-shrink: 0;
-        }
-
-        .timeline-text {
-            flex: 1;
-            font-size: 12px;
-        }
-
-        .timeline-title {
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .timeline-time {
-            font-size: 10px;
-            color: #a0aec0;
-        }
-
-        /* ===== AI 스튜디오 ===== */
-        .studio-box {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
-
-        .studio-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #10b981;
-            margin-bottom: 12px;
-        }
-
-        .button-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .btn-secondary {
-            padding: 10px;
-            background: #0f0f0f;
-            border: 1px solid #2d3748;
-            border-radius: 6px;
-            color: #a0aec0;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.3s;
-        }
-
-        .btn-secondary:hover {
-            border-color: #10b981;
-        }
-
-        .canvas-preview {
-            background: linear-gradient(135deg, #0f2a2a 0%, #1a3a3a 100%);
-            border: 2px dashed #10b981;
-            border-radius: 10px;
-            padding: 24px;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .canvas-icon {
-            font-size: 48px;
-            margin-bottom: 8px;
-            opacity: 0.5;
-        }
-
-        .canvas-text {
-            font-size: 11px;
-            color: #a0aec0;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 10px;
-            background: #0f0f0f;
-            border: 1px solid #2d3748;
-            border-radius: 6px;
-            color: #fff;
-            font-size: 12px;
-            margin-bottom: 10px;
-            font-family: inherit;
-        }
-
-        .input-field::placeholder {
-            color: #6b7280;
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 12px;
-            background: #10b981;
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s;
-        }
-
-        .btn-primary:hover {
-            background: #059669;
-            transform: translateY(-2px);
-        }
-
-        /* ===== 옷장 그리드 ===== */
-        .wardrobe-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .wardrobe-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #1a3a3a 0%, #0f2a2a 100%);
-            border-radius: 10px;
-            border: 1px solid #2d3748;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .wardrobe-item:hover {
-            border-color: #10b981;
-            transform: scale(1.05);
-        }
-
-        .wardrobe-badge {
-            position: absolute;
-            top: 6px;
-            right: 6px;
-            background: #10b981;
-            color: #000;
-            font-size: 9px;
-            padding: 3px 6px;
-            border-radius: 3px;
-            font-weight: 600;
-        }
-
-        /* ===== 프로필 ===== */
-        .profile-box {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 16px;
-            color: #000;
-        }
-
-        .profile-avatar {
-            width: 56px;
-            height: 56px;
-            background: #000;
-            border-radius: 50%;
-            margin: 0 auto 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-        }
-
-        .profile-name {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .profile-desc {
-            font-size: 11px;
-            opacity: 0.9;
-        }
-
-        /* ===== 포인트 섹션 ===== */
-        .points-box {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
-
-        .points-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #10b981;
-            margin-bottom: 10px;
-        }
-
-        .points-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #2d3748;
-            font-size: 12px;
-        }
-
-        .points-row:last-child {
-            border-bottom: none;
-        }
-
-        .points-label {
-            color: #a0aec0;
-        }
-
-        .points-value {
-            color: #10b981;
-            font-weight: 600;
-        }
-
-        /* ===== 리워드 그리드 ===== */
-        .reward-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .reward-card {
-            background: #1a1a1a;
-            border: 1px solid #2d3748;
-            border-radius: 10px;
-            padding: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .reward-card:hover {
-            border-color: #10b981;
-            background: #1f2f2f;
-        }
-
-        .reward-icon {
-            font-size: 32px;
-            margin-bottom: 6px;
-        }
-
-        .reward-name {
-            font-size: 10px;
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .reward-points {
-            font-size: 11px;
-            color: #10b981;
-            font-weight: 700;
-        }
-
-        /* ===== 바텀 네비게이션 ===== */
-        .bottom-nav {
-            background: linear-gradient(180deg, transparent, #0a0a0a);
-            border-top: 1px solid #2d3748;
-            padding: 12px 0 16px 0;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            max-width: 480px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            z-index: 99;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            color: #6b7280;
-            transition: all 0.3s;
-            font-size: 10px;
-        }
-
-        .nav-item.active {
-            color: #10b981;
-        }
-
-        .nav-icon {
-            font-size: 20px;
-        }
-
-        .bottom-space {
-            height: 80px;
-        }
-
-        h2 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        h3 {
-            font-size: 13px;
-            font-weight: 600;
-            color: #10b981;
-            margin-bottom: 12px;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOOPICK - Design Refined</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f9fafb;
+  --surface-2:#fafbfc;
+  --line:#e5e7eb;
+  --line-2:#f0f1f3;
+  --text:#111827;
+  --text-2:#374151;
+  --text-3:#6b7280;
+  --text-4:#9ca3af;
+  --primary:#10b981;
+  --primary-strong:#059669;
+  --primary-soft:#ecfdf5;
+  --shadow:0 6px 20px rgba(17,24,39,.06);
+  --shadow-soft:0 2px 8px rgba(17,24,39,.04);
+  --radius-lg:16px;
+  --radius-md:12px;
+  --radius-sm:10px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-7:28px;
+  --space-8:32px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  letter-spacing:-0.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.container{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--bg);
+}
+.header{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--line-2);
+}
+.logo{
+  display:flex;align-items:center;gap:2px;
+  font-size:20px;font-weight:900;letter-spacing:-.04em;
+}
+.logo .loo{color:var(--primary)}
+.logo .pick{color:#000}
+.header-buttons{display:flex;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border:none;border-radius:10px;
+  background:var(--surface);color:var(--text-2);
+  box-shadow:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background-color .18s ease,transform .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.icon-btn:hover{background:#eef2f7;box-shadow:var(--shadow-soft)}
+.icon-btn:active{background:var(--primary-soft);color:var(--primary);transform:scale(.97)}
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:10px 20px 12px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line-2);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text-4);
+  font-size:13px;font-weight:700;
+  letter-spacing:-.02em;
+  transition:all .18s ease;
+}
+.tab-btn:hover{border-color:#cfd6df;color:var(--text-2);box-shadow:var(--shadow-soft)}
+.tab-btn.active,.tab-btn:active{
+  background:var(--primary);border-color:var(--primary);color:#fff;
+  box-shadow:0 8px 18px rgba(16,185,129,.14);
+}
+.content{padding:20px 20px 96px}
+.section{display:none}
+.section.show{display:block;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+h2{
+  font-size:22px;font-weight:900;letter-spacing:-.04em;
+  line-height:1.25;color:var(--text);
+  margin-bottom:16px;
+}
+h3{
+  font-size:14px;font-weight:800;letter-spacing:-.03em;
+  color:var(--primary);
+  margin:24px 0 12px;
+}
+p{
+  font-size:13px;color:var(--text-3);
+  line-height:1.65;font-weight:500;
+}
+
+.hero{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-strong) 100%);
+  color:#fff;border-radius:var(--radius-lg);
+  padding:26px;
+  margin-bottom:24px;
+  box-shadow:0 12px 30px rgba(16,185,129,.18);
+}
+.hero h2{margin-bottom:8px;color:#fff}
+.hero p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:14px}
+.cta-btn,.btn-primary,.gifticon-btn,.btn-secondary,.btn-small,.exchange-tab{
+  font-family:inherit;
+  transition:all .18s ease;
+}
+.cta-btn{
+  border:none;border-radius:10px;padding:10px 16px;
+  background:#fff;color:var(--primary);
+  font-size:13px;font-weight:800;
+}
+.cta-btn:hover{box-shadow:var(--shadow)}
+.cta-btn:active{transform:scale(.98);background:#f8fafc}
+
+.grid,.stat-grid,.eco-grid,.reward-grid,.part-grid,.part-browse-grid,.button-row{
+  display:grid;gap:12px;
+}
+.grid,.stat-grid,.eco-grid{margin-bottom:24px}
+.grid{grid-template-columns:1fr 1fr}
+.card,.stat-card,.eco-card,.reward-card,.part-card,.gifticon-card,.points-box,.timeline,.grade-card,.combo-bar,.part-browse,.grade-system-box{
+  background:#fff;
+  border:1px solid var(--line-2);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-soft);
+}
+.card{
+  padding:16px;cursor:pointer;text-align:center;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.card:hover{box-shadow:var(--shadow);border-color:#dde3eb;transform:translateY(-1px)}
+.card:active{border-color:var(--primary);background:var(--primary-soft);transform:scale(.98)}
+.card-icon{font-size:32px;margin-bottom:8px;display:block}
+.card-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-.02em}
+.card-desc{font-size:12px;color:var(--text-4);font-weight:600}
+
+.product-card{
+  background:#fff;border:1px solid var(--line-2);border-radius:var(--radius-md);
+  overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow-soft);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.product-card:hover{box-shadow:var(--shadow);border-color:#dde3eb;transform:translateY(-1px)}
+.product-card:active{border-color:var(--primary);box-shadow:0 10px 26px rgba(16,185,129,.10)}
+.product-image{
+  width:100%;height:160px;
+  background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  display:flex;align-items:center;justify-content:center;font-size:56px;
+}
+.product-info{padding:14px}
+.badge{
+  display:inline-flex;align-items:center;
+  padding:4px 8px;border-radius:999px;
+  background:rgba(16,185,129,.12);color:var(--primary-strong);
+  font-size:11px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;
+}
+.product-title{
+  font-size:13px;font-weight:800;line-height:1.55;
+  color:var(--text);margin-bottom:6px;
+}
+.product-meta{
+  display:flex;gap:10px;flex-wrap:wrap;
+  font-size:11px;color:var(--text-4);margin-bottom:10px;font-weight:600;
+}
+.product-price{
+  font-size:17px;font-weight:900;color:var(--primary);
+  letter-spacing:-.03em;margin-bottom:10px;
+}
+.product-buttons{display:flex;gap:8px}
+.btn-small{
+  flex:1;
+  min-height:38px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text-3);
+  font-size:12px;font-weight:800;
+  box-shadow:none;
+}
+.btn-small:hover{border-color:#d1d5db;background:#fcfcfd;color:var(--text-2)}
+.btn-small:active{transform:scale(.98);background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.btn-small.buy{
+  background:var(--primary);color:#fff;border-color:var(--primary);
+}
+.btn-small.buy:hover{background:#0ea472;border-color:#0ea472}
+.btn-small.buy:active{background:var(--primary-strong);border-color:var(--primary-strong)}
+
+.stat-grid{grid-template-columns:repeat(2,1fr)}
+.stat-grid.four-col{grid-template-columns:repeat(4,1fr)}
+.stat-card{padding:16px;text-align:center}
+.stat-number{font-size:24px;font-weight:900;color:var(--primary);letter-spacing:-.04em;line-height:1.1;margin-bottom:6px}
+.stat-label{font-size:12px;color:var(--text-4);font-weight:700;letter-spacing:-.02em}
+
+.timeline{padding:14px}
+.timeline-item{display:flex;gap:12px;margin-bottom:12px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--primary);margin-top:5px;flex-shrink:0;
+  box-shadow:0 0 0 4px rgba(16,185,129,.12);
+}
+.timeline-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:2px;line-height:1.45}
+.timeline-time{font-size:11px;color:var(--text-4);font-weight:600}
+
+.button-row{grid-template-columns:1fr 1fr;margin-bottom:16px}
+.btn-secondary{
+  min-height:42px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#fff;color:var(--text-3);
+  font-size:13px;font-weight:800;
+}
+.btn-secondary:hover{border-color:#d1d5db;background:#fcfcfd;color:var(--text-2)}
+.btn-secondary:active{transform:scale(.98);border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
+.wardrobe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.wardrobe-item{
+  aspect-ratio:1;background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  border-radius:var(--radius-sm);border:1px solid #e5e7eb;
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  cursor:pointer;transition:all .18s ease;position:relative;
+}
+.wardrobe-item:hover{box-shadow:var(--shadow-soft);transform:translateY(-1px)}
+.wardrobe-item:active{border-color:var(--primary);transform:scale(.97)}
+.wardrobe-badge{
+  position:absolute;top:6px;right:6px;
+  background:var(--primary);color:#fff;
+  font-size:9px;padding:4px 6px;border-radius:999px;font-weight:800;
+}
+
+.profile-box{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-strong) 100%);
+  border-radius:var(--radius-lg);padding:24px;text-align:center;color:#fff;
+  box-shadow:0 12px 30px rgba(16,185,129,.18);margin-bottom:24px;
+}
+.profile-avatar{
+  width:56px;height:56px;margin:0 auto 12px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);font-size:28px;
+}
+.profile-name{font-size:18px;font-weight:900;letter-spacing:-.04em;margin-bottom:4px}
+.profile-desc{font-size:12px;opacity:.94;font-weight:600}
+
+.points-box{padding:14px;margin-bottom:14px}
+.points-title{font-size:13px;font-weight:800;color:var(--primary);margin-bottom:12px}
+.points-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--line-2);
+  font-size:13px;
+}
+.points-row:last-child{border-bottom:none}
+.points-label{color:var(--text-3);font-weight:700}
+.points-value{color:var(--primary);font-weight:900;letter-spacing:-.03em}
+
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:99;
+  max-width:480px;margin:0 auto;
+  display:flex;justify-content:space-around;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(18px);
+  border-top:1px solid var(--line-2);
+  padding:10px 0 14px;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:#d1d5db;cursor:pointer;font-size:10px;font-weight:800;
+  transition:all .18s ease;
+}
+.nav-item:hover{color:var(--text-4)}
+.nav-item.active{color:var(--primary)}
+.nav-icon{font-size:20px}
+.bottom-space{height:86px}
+
+.scan-frame{
+  aspect-ratio:1/1;border-radius:18px;
+  background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  border:1.5px dashed var(--primary);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;margin-bottom:20px;
+}
+.scan-line{
+  position:absolute;left:12px;right:12px;height:2px;
+  background:var(--primary);box-shadow:0 0 12px 2px rgba(16,185,129,.45);
+  border-radius:2px;animation:scanmove 2.6s ease-in-out infinite;
+}
+@keyframes scanmove{0%,100%{top:14%;opacity:.9}50%{top:84%;opacity:.42}}
+.scan-icon{font-size:48px;opacity:.55}
+.grade-card{display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:16px}
+.grade-circle{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(var(--primary) 0% 86%, #e5e7eb 86% 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.grade-circle::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#fff}
+.grade-circle span{position:relative;font-weight:900;font-size:16px;color:var(--primary)}
+.grade-info .t{font-size:13px;font-weight:800;color:var(--text);line-height:1.45}
+.grade-info .s{font-size:11px;color:var(--text-4);margin-top:4px;line-height:1.55;font-weight:600}
+
+.detect-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.detect-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;background:#fff;border:1px solid var(--line-2);
+  border-radius:10px;font-size:12px;box-shadow:var(--shadow-soft);
+}
+.detect-row .l{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--text)}
+.detect-row .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.detect-row .v{color:var(--text-4);font-weight:700;font-size:11px}
+
+.point-banner{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(120deg,rgba(16,185,129,.08),#fff);
+  border:1px solid var(--line-2);border-radius:var(--radius-md);
+  padding:14px;margin-bottom:20px;box-shadow:var(--shadow-soft);
+}
+.point-banner .t{font-size:12px;color:var(--text-4);font-weight:700}
+.point-banner .v{font-size:20px;font-weight:900;color:var(--primary);margin-top:2px;letter-spacing:-.04em}
+
+.tabs2{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.tabs2::-webkit-scrollbar{display:none}
+.tab2{
+  padding:8px 14px;border-radius:999px;
+  font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);
+  color:var(--text-4);cursor:pointer;flex-shrink:0;
+}
+.tab2:hover{border-color:#d1d5db;color:var(--text-2);box-shadow:var(--shadow-soft)}
+.tab2.active,.tab2:active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.canvas-wrap{
+  aspect-ratio:1/1.1;border-radius:18px;background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  border:1px solid var(--line-2);position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-soft)
+}
+.canvas-wrap svg{width:50%;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.08))}
+.canvas-badge{
+  position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;
+  font-size:10px;color:var(--text-4);font-weight:800;
+}
+.part-grid{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.part-chip{
+  aspect-ratio:1/1;border-radius:14px;background:#fff;border:1.5px solid var(--line-2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-size:11px;font-weight:800;color:var(--text-4);cursor:pointer;position:relative;
+  transition:all .18s ease;padding:8px;box-shadow:var(--shadow-soft);
+}
+.part-chip:hover{border-color:#d7dde5;box-shadow:var(--shadow)}
+.part-chip:active{border-color:var(--primary);background:var(--primary-soft);transform:scale(.98)}
+.part-chip.selected{
+  border-color:var(--primary);color:var(--primary);
+  background:rgba(16,185,129,.1);box-shadow:0 8px 18px rgba(16,185,129,.12);
+}
+.part-chip svg{width:36px;height:36px}
+.part-chip .stock{
+  position:absolute;top:5px;right:5px;font-size:8px;padding:2px 5px;
+  border-radius:999px;background:#eef2f7;color:var(--text-4);font-weight:800;
+}
+
+.part-browse{padding:12px;margin-bottom:18px}
+.part-browse-title{font-size:13px;font-weight:900;color:var(--primary);margin-bottom:12px;letter-spacing:-.03em}
+.part-browse-grid{grid-template-columns:1fr 1fr;gap:10px}
+.part-card{padding:10px}
+.part-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.part-card-head .name{font-size:13px;font-weight:900;color:var(--text)}
+.part-card-head .tag{
+  font-size:9px;color:#fff;background:var(--primary);padding:3px 6px;border-radius:999px;font-weight:800;
+}
+.part-card p{font-size:10px;color:var(--text-4);line-height:1.45;margin-top:6px;font-weight:600}
+.part-svg-box{
+  display:flex;align-items:center;justify-content:center;min-height:80px;
+  border-radius:10px;background:var(--surface);border:1px dashed var(--line);
+}
+
+.combo-bar{display:flex;align-items:center;justify-content:space-between;padding:14px;margin-bottom:16px}
+.combo-bar .l .t{font-size:13px;font-weight:900;color:var(--text)}
+.combo-bar .l .s{font-size:11px;color:var(--text-4);margin-top:3px;font-weight:600}
+.combo-bar .price{font-size:18px;font-weight:900;color:var(--primary);letter-spacing:-.04em}
+
+.btn-primary{
+  width:100%;min-height:44px;padding:12px 14px;
+  background:var(--primary);color:#fff;border:none;border-radius:12px;
+  font-weight:900;cursor:pointer;font-size:14px;
+  box-shadow:0 10px 22px rgba(16,185,129,.14);
+}
+.btn-primary:hover{background:#0ea472;box-shadow:0 12px 26px rgba(16,185,129,.18)}
+.btn-primary:active{background:var(--primary-strong);transform:scale(.98)}
+
+.grade-flow{
+  display:flex;overflow-x:auto;gap:0;border:1px solid var(--line-2);
+  border-radius:var(--radius-md);margin-bottom:20px;background:#fff;
+}
+.grade-flow::-webkit-scrollbar{display:none}
+.grade-step{
+  flex:0 0 auto;width:84px;padding:12px 8px;text-align:center;
+  border-right:1px solid var(--line-2);
+}
+.grade-step:last-child{border-right:none}
+.grade-step .ico{font-size:18px;margin-bottom:6px}
+.grade-step .t{font-size:11px;font-weight:800;margin-bottom:3px;color:var(--text)}
+.grade-step .p{font-size:12px;font-weight:900;color:var(--primary);letter-spacing:-.02em}
+
+.grade-system-box{padding:14px;margin-bottom:16px;font-size:12px;line-height:1.7}
+.grade-item{margin-bottom:12px}
+.grade-item:last-child{margin-bottom:0}
+.grade-item strong{color:var(--primary);font-weight:900;letter-spacing:-.02em}
+
+.exchange-tabs{display:flex;gap:8px;margin-bottom:16px}
+.exchange-tab{
+  flex:1;min-height:42px;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--text-4);
+  font-size:13px;font-weight:800;
+}
+.exchange-tab:hover{border-color:#d1d5db;color:var(--text-2);box-shadow:var(--shadow-soft)}
+.exchange-tab.active,.exchange-tab:active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.gifticon-card{padding:14px;margin-bottom:12px}
+.gifticon-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:12px}
+.gifticon-name{font-size:13px;font-weight:900;color:var(--text);line-height:1.45}
+.gifticon-brand{font-size:11px;color:var(--text-4);margin-top:2px;font-weight:600}
+.gifticon-points{text-align:right;flex-shrink:0}
+.gifticon-cost{font-size:14px;font-weight:900;color:var(--primary);letter-spacing:-.03em}
+.gifticon-unit{font-size:10px;color:var(--text-4);font-weight:700}
+.gifticon-desc{
+  font-size:11px;color:var(--text-4);line-height:1.55;margin-top:8px;padding-top:8px;
+  border-top:1px solid var(--line-2);font-weight:600;
+}
+.gifticon-btn{
+  display:block;width:100%;min-height:38px;padding:8px 10px;
+  background:var(--primary-soft);border:1px solid var(--primary);color:var(--primary);
+  border-radius:10px;cursor:pointer;font-size:12px;font-weight:800;margin-top:10px;
+}
+.gifticon-btn:hover{background:#dcfce7}
+.gifticon-btn:active{background:var(--primary);color:#fff;transform:scale(.98)}
+
+.reward-grid{grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.reward-card{padding:12px;text-align:center;cursor:pointer}
+.reward-card:hover{border-color:#dbe2ea;box-shadow:var(--shadow);transform:translateY(-1px)}
+.reward-card:active{border-color:var(--primary);background:var(--primary-soft);transform:scale(.98)}
+.reward-icon{font-size:32px;margin-bottom:8px}
+.reward-name{font-size:11px;margin-bottom:4px;font-weight:800;color:var(--text)}
+.reward-points{font-size:12px;color:var(--primary);font-weight:900;letter-spacing:-.02em}
+
+.history-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line-2);font-size:12px;
+}
+.history-item:last-child{border-bottom:none}
+.history-left{display:flex;flex-direction:column;gap:3px}
+.history-title{font-weight:800;color:var(--text)}
+.history-date{font-size:11px;color:var(--text-4);font-weight:600}
+.history-right{text-align:right}
+.history-amount{font-weight:900;color:var(--text-3);letter-spacing:-.02em}
+.history-type{font-size:10px;color:var(--primary);font-weight:800}
+
+@media (max-width:420px){
+  .content{padding:18px 16px 92px}
+  .header{padding:14px 16px}
+  .grid,.stat-grid,.eco-grid,.part-browse-grid,.reward-grid{gap:10px}
+  .stat-grid.four-col{grid-template-columns:repeat(2,1fr)}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- 헤더 -->
-        <div class="header">
-            <div class="logo">ROOPICK</div>
-            <div class="header-buttons">
-                <button class="icon-btn">🔔</button>
-                <button class="icon-btn">⚙️</button>
-            </div>
+<div class="container">
+  <div class="header">
+    <div class="logo"><span class="loo">LOO</span><span class="pick">PICK</span></div>
+    <div class="header-buttons">
+      <button class="icon-btn">🔔</button>
+      <button class="icon-btn">⚙️</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="show(0)">추천</button>
+    <button class="tab-btn" onclick="show(1)">AI평가</button>
+    <button class="tab-btn" onclick="show(2)">파츠믹스</button>
+    <button class="tab-btn" onclick="show(3)">옷장</button>
+    <button class="tab-btn" onclick="show(4)">마이루프</button>
+  </div>
+
+  <div class="content">
+    <div class="section show">
+      <div class="hero">
+        <h2>순환 속에서 내가 직접 PICK!하다!</h2>
+        <p>안 입는 옷을 보내고, 파츠를 골라 세상에 하나뿐인 옷을 받아 보세요.</p>
+        <button class="cta-btn">지금 보기</button>
+      </div>
+
+      <h3>🏆 카테고리별 추천</h3>
+      <div class="grid">
+        <div class="card"><div class="card-icon">🎯</div><div class="card-title">인기순</div><div class="card-desc">지금 가장 찜한</div></div>
+        <div class="card"><div class="card-icon">💰</div><div class="card-title">가격순</div><div class="card-desc">착한 가격</div></div>
+        <div class="card"><div class="card-icon">✨</div><div class="card-title">신상품</div><div class="card-desc">방금 올라옴</div></div>
+        <div class="card"><div class="card-icon">🔥</div><div class="card-title">트렌딩</div><div class="card-desc">요즘 인기</div></div>
+      </div>
+
+      <h3>⭐ 추천 상품</h3>
+      <div class="product-card"><div class="product-image">👕</div><div class="product-info"><span class="badge">NEW</span><div class="product-title">오버핏 데님 자켓 + 핑크 셔츠 조합</div><div class="product-meta"><span>⭐mimondi5 님 </span><span>업사이클</span></div><div class="product-price">65,000원</div><div class="product-buttons"><button class="btn-small">❤️ 찜</button><button class="btn-small buy">구매</button></div></div></div>
+      <div class="product-card"><div class="product-image">👗</div><div class="product-info"><span class="badge">트렌딩</span><div class="product-title">우드컬러 카고 팬츠 x 크롭탑</div><div class="product-meta"><span>⭐ ilovepizza 님 </span><span>리폼</span></div><div class="product-price">14,900원</div><div class="product-buttons"><button class="btn-small">❤️ 찜</button><button class="btn-small buy">구매</button></div></div></div>
+      <div class="product-card"><div class="product-image">🧥</div><div class="product-info"><span class="badge">-50%</span><div class="product-title">러프한 우버코트 스타일</div><div class="product-meta"><span>⭐ jongangplz 님 </span><span>재판매</span></div><div class="product-price">62,000원</div><div class="product-buttons"><button class="btn-small">❤️ 찜</button><button class="btn-small buy">구매</button></div></div></div>
+    </div>
+
+    <div class="section">
+      <h2>AI 가치평가</h2>
+      <p>옷을 화면 안에 맞춰주세요. AI가 상태를 분석하고 사용 가능한 파츠를 자동으로 분류해요.</p>
+      <div class="scan-frame"><div class="scan-line"></div><div class="scan-icon">📸</div></div>
+      <div class="grade-card"><div class="grade-circle"><span>A</span></div><div class="grade-info"><div class="t">상태 등급 A — 사용 가능</div><div class="s">소재 보존율 86% · 오염·손상 부위 없음<br>파츠 7종 추출 가능</div></div></div>
+      <h3>검출된 파츠</h3>
+      <div class="detect-list">
+        <div class="detect-row"><div class="l"><span class="dot"></span>앞몸판 / 뒷몸판</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>소매 (좌/우)</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>후드 · 카라</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>포켓</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>밑단</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>지퍼 · 버튼</div><div class="v">✓ 사용 가능</div></div>
+        <div class="detect-row"><div class="l"><span class="dot"></span>라벨 · 태그</div><div class="v">✓ 재활용 가능</div></div>
+      </div>
+      <div class="point-banner"><div><div class="t">예상 적립 포인트</div><div class="v">+300P</div></div><button class="btn-small" style="flex:none;padding:10px 14px;background:var(--primary);color:#fff;border:none;">파츠화 등록 →</button></div>
+    </div>
+
+    <div class="section">
+      <h2>파츠 믹스매치</h2>
+      <p>원하는 파츠를 선택해 나만의 조합을 만들어보세요. 실시간 3D 시안을 확인할 수 있습니다.</p>
+      <div class="tabs2">
+        <div class="tab2 active">상의</div><div class="tab2">하의</div><div class="tab2">원피스</div><div class="tab2">악세서리</div>
+      </div>
+      <div class="canvas-wrap">
+        <svg width="50%" viewBox="0 0 100 140"><g><path d="M25 8 Q50 2 75 8 L72 22 Q50 16 28 22 Z" fill="#d1d5db" stroke="#000" stroke-width="1.5"/><path d="M35 20 Q50 28 65 20" fill="none" stroke="#9ca3af" stroke-width="1.5"/><path d="M28 22 L8 32 L6 75 L32 70 Z" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/><path d="M72 22 L92 32 L94 75 L68 70 Z" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/><path d="M32 22 L68 22 L70 120 L30 120 Z" fill="#10b981" stroke="#000" stroke-width="1.5"/><rect x="38" y="60" width="12" height="14" fill="#999" stroke="#000" stroke-width="1.5" opacity=".3"/><rect x="50" y="60" width="12" height="14" fill="#999" stroke="#000" stroke-width="1.5" opacity=".3"/><rect x="30" y="116" width="40" height="5" rx="2" fill="#059669" stroke="#000" stroke-width="1"/></g></svg>
+        <div class="canvas-badge"><span>실시간 3D 시안</span><span>파츠 선택중</span></div>
+      </div>
+
+      <div class="part-browse">
+        <div class="part-browse-title">📋 파츠별 상세 미리보기</div>
+        <div class="part-browse-grid">
+          <div class="part-card"><div class="part-card-head"><div class="name">후드</div><div class="tag">Hood</div></div><div class="part-svg-box">🧢</div><p>머리와 연결되는 상단 파츠로, 전체 실루엣에 볼륨감을 더합니다.</p></div>
+          <div class="part-card"><div class="part-card-head"><div class="name">카라</div><div class="tag">Collar</div></div><div class="part-svg-box">👔</div><p>목선을 강조하는 포인트 파츠로, 깔끔한 분위기를 만듭니다.</p></div>
+          <div class="part-card"><div class="part-card-head"><div class="name">소매</div><div class="tag">Sleeves</div></div><div class="part-svg-box">🦾</div><p>움직임과 실루엣을 동시에 결정하는 중요한 파츠입니다.</p></div>
+          <div class="part-card"><div class="part-card-head"><div class="name">몸판</div><div class="tag">Body</div></div><div class="part-svg-box">👕</div><p>전체 디자인의 중심이 되는 핵심 파츠입니다.</p></div>
         </div>
+      </div>
 
-        <!-- 탭 -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="show(0)">추천</button>
-            <button class="tab-btn" onclick="show(1)">수거</button>
-            <button class="tab-btn" onclick="show(2)">AI스튜디오</button>
-            <button class="tab-btn" onclick="show(3)">옷장</button>
-            <button class="tab-btn" onclick="show(4)">마이</button>
-        </div>
+      <h3>파츠 선택</h3>
+      <div class="part-grid">
+        <div class="part-chip"><svg viewBox="0 0 64 64"><path d="M16 8 Q32 2 48 8 L46 20 Q32 14 18 20 Z" fill="#d1d5db" stroke="#000" stroke-width="1.5"/></svg><span>후드</span><div class="stock">12개</div></div>
+        <div class="part-chip"><svg viewBox="0 0 64 64"><path d="M20 12 Q32 18 44 12 L42 20 Q32 24 22 20 Z" fill="#9ca3af" stroke="#000" stroke-width="1.5"/></svg><span>카라</span><div class="stock">8개</div></div>
+        <div class="part-chip"><svg viewBox="0 0 64 64"><path d="M12 14 L8 22 L6 50 L16 46 Z M52 14 L56 22 L58 50 L48 46 Z" fill="#f3f4f6" stroke="#000" stroke-width="1.5"/></svg><span>소매</span><div class="stock">5개</div></div>
+        <div class="part-chip"><svg viewBox="0 0 64 64"><path d="M18 14 L46 14 L48 56 L16 56 Z" fill="#10b981" stroke="#000" stroke-width="1.5"/></svg><span>몸판</span><div class="stock">21개</div></div>
+      </div>
+      <div class="combo-bar"><div class="l"><div class="t">My 상의 #001</div><div class="s">파츠 0종 선택됨</div></div><div class="price">0원</div></div>
+      <button class="btn-primary">✓ 조합 완성하기</button>
+    </div>
 
-        <!-- 콘텐츠 -->
-        <div class="content">
+    <div class="section">
+      <h2>나의 옷장</h2>
+      <p>내가 보낸 옷들의 검수 현황과 통계를 확인해보세요.</p>
+      <div class="button-row" style="margin-bottom:18px;">
+        <button class="btn-secondary" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary);">📤 보낸 옷</button>
+        <button class="btn-secondary">📥 공유 가능</button>
+      </div>
+      <h3>내 의류 목록</h3>
+      <div class="wardrobe-grid">
+        <div class="wardrobe-item">👕<div class="wardrobe-badge">검수중</div></div>
+        <div class="wardrobe-item">👖<div class="wardrobe-badge">등록됨</div></div>
+        <div class="wardrobe-item">🧥<div class="wardrobe-badge">판매중</div></div>
+        <div class="wardrobe-item">👔<div class="wardrobe-badge">검수중</div></div>
+        <div class="wardrobe-item">👗<div class="wardrobe-badge">등록됨</div></div>
+        <div class="wardrobe-item">🧦<div class="wardrobe-badge">판매중</div></div>
+      </div>
+      <h3>📊 내 옷장 통계</h3>
+      <div class="stat-grid four-col">
+        <div class="stat-card"><div class="stat-number">12</div><div class="stat-label">총 수거한 벌수</div></div>
+        <div class="stat-card"><div class="stat-number">8.5kg</div><div class="stat-label">수거 총 무게</div></div>
+        <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">판매중인 상품</div></div>
+        <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">검수중인 상품</div></div>
+      </div>
+    </div>
 
-            <!-- 섹션 1: 홈 -->
-            <div class="section show">
-                <div class="hero">
-                    <h2>오늘의 추천</h2>
-                    <p>세상에 하나 뿐인 의류를 만나보세요</p>
-                    <button class="cta-btn">지금 보기</button>
-                </div>
-
-                <div class="grid">
-                    <div class="card" onclick="alert('인기순 상품!')">
-                        <div class="card-icon">🎯</div>
-                        <div class="card-title">인기순</div>
-                        <div class="card-desc">많이 찜한</div>
-                    </div>
-                    <div class="card" onclick="alert('가격순!')">
-                        <div class="card-icon">💰</div>
-                        <div class="card-title">가격순</div>
-                        <div class="card-desc">착한 가격</div>
-                    </div>
-                    <div class="card" onclick="alert('신상품!')">
-                        <div class="card-icon">✨</div>
-                        <div class="card-title">신상품</div>
-                        <div class="card-desc">방금 올라옴</div>
-                    </div>
-                    <div class="card" onclick="alert('트렌딩!')">
-                        <div class="card-icon">🔥</div>
-                        <div class="card-title">트렌딩</div>
-                        <div class="card-desc">요즘 인기</div>
-                    </div>
-                </div>
-
-                <h3>추천 상품</h3>
-
-                <div class="product-card">
-                    <div class="product-image">👕</div>
-                    <div class="product-info">
-                        <span class="badge">NEW</span>
-                        <div class="product-title">오버핏 데님 자켓 + 핑크 셔츠</div>
-                        <div class="product-meta">
-                            <span>⭐ 4.8 (24)</span>
-                            <span>업사이클</span>
-                        </div>
-                        <div class="product-price">14,500원</div>
-                        <div class="product-buttons">
-                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
-                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">👗</div>
-                    <div class="product-info">
-                        <span class="badge">트렌딩</span>
-                        <div class="product-title">우드컬러 카고 팬츠 x 크롭탑</div>
-                        <div class="product-meta">
-                            <span>⭐ 4.9 (18)</span>
-                            <span>리폼</span>
-                        </div>
-                        <div class="product-price">13,000원</div>
-                        <div class="product-buttons">
-                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
-                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image">🧥</div>
-                    <div class="product-info">
-                        <span class="badge">-20%</span>
-                        <div class="product-title">러프한 우버코트 스타일</div>
-                        <div class="product-meta">
-                            <span>⭐ 4.6 (31)</span>
-                            <span>재판매</span>
-                        </div>
-                        <div class="product-price">12,000원</div>
-                        <div class="product-buttons">
-                            <button class="btn-small" onclick="alert('❤️ 찜했습니다!')">❤️ 찜</button>
-                            <button class="btn-small buy" onclick="alert('🛒 구매 페이지로 이동!')">구매</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 섹션 2: 수거 -->
-            <div class="section">
-                <h2>수거 관리</h2>
-
-                <div class="grid">
-                    <div class="card" onclick="alert('수거 신청!')">
-                        <div class="card-icon">📦</div>
-                        <div class="card-title">수거 신청</div>
-                        <div class="card-desc">지금 시작</div>
-                    </div>
-                    <div class="card" onclick="alert('진행현황!')">
-                        <div class="card-icon">📊</div>
-                        <div class="card-title">진행 현황</div>
-                        <div class="card-desc">확인</div>
-                    </div>
-                </div>
-
-                <div class="stat-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">3</div>
-                        <div class="stat-label">수거 횟수</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">12</div>
-                        <div class="stat-label">기부 의류</div>
-                    </div>
-                </div>
-
-                <h3>최근 수거 현황</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-text">
-                            <div class="timeline-title">✅ 수거 완료</div>
-                            <div class="timeline-time">2024.12.15 13:45</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-text">
-                            <div class="timeline-title">🚚 배송중</div>
-                            <div class="timeline-time">2024.12.15 10:20</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-text">
-                            <div class="timeline-title">📦 수거 신청</div>
-                            <div class="timeline-time">2024.12.14 18:30</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-text">
-                            <div class="timeline-title">🔍 검수중</div>
-                            <div class="timeline-time">2024.12.13 09:15</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 섹션 3: AI 스튜디오 -->
-            <div class="section">
-                <h2>AI 믹스매치 스튜디오</h2>
-
-                <div class="studio-box">
-                    <div class="studio-title">🎨 새로운 디자인을 만들어보세요</div>
-                    <div class="button-row">
-                        <button class="btn-secondary" onclick="alert('내 옷을 선택하세요!')">👕 내 옷 선택</button>
-                        <button class="btn-secondary" onclick="alert('타인의 옷을 선택하세요!')">👔 타인의 옷</button>
-                    </div>
-                </div>
-
-                <div class="studio-box">
-                    <div class="studio-title">📐 완성본 미리보기</div>
-                    <div class="canvas-preview">
-                        <div class="canvas-icon">✨</div>
-                        <div class="canvas-text">옷을 선택하면 완성본이 표시됩니다</div>
-                    </div>
-                </div>
-
-                <div class="studio-box">
-                    <div class="studio-title">💭 디자인 설명</div>
-                    <textarea class="input-field" placeholder="예: 우버핏의 편안함 + 데님의 클래식함..."></textarea>
-                    <button class="btn-primary" onclick="alert('✨ AI가 디자인을 생성중입니다!')">✨ 디자인 생성</button>
-                </div>
-
-                <div class="studio-box">
-                    <div class="studio-title">📋 최근 생성한 디자인</div>
-                    <div style="font-size: 12px; color: #a0aec0; text-align: center; padding: 20px 0;">아직 생성한 디자인이 없습니다.</div>
-                </div>
-            </div>
-
-            <!-- 섹션 4: 옷장 -->
-            <div class="section">
-                <h2>나의 옷장</h2>
-
-                <div class="button-row" style="margin-bottom: 16px;">
-                    <button class="btn-secondary" style="background: #10b981; color: #000; border-color: #10b981; font-weight: 600;" onclick="alert('내가 보낸 옷')">📤 보낸 옷</button>
-                    <button class="btn-secondary" onclick="alert('공유 가능한 옷')">📥 공유 가능</button>
-                </div>
-
-                <div class="wardrobe-grid">
-                    <div class="wardrobe-item" onclick="alert('👕 옷 상세정보')">
-                        👕
-                        <div class="wardrobe-badge">검수중</div>
-                    </div>
-                    <div class="wardrobe-item" onclick="alert('👖 옷 상세정보')">
-                        👖
-                        <div class="wardrobe-badge">등록됨</div>
-                    </div>
-                    <div class="wardrobe-item" onclick="alert('🧥 옷 상세정보')">
-                        🧥
-                        <div class="wardrobe-badge">판매중</div>
-                    </div>
-                    <div class="wardrobe-item" onclick="alert('👔 옷 상세정보')">
-                        👔
-                        <div class="wardrobe-badge">검수중</div>
-                    </div>
-                    <div class="wardrobe-item" onclick="alert('👗 옷 상세정보')">
-                        👗
-                        <div class="wardrobe-badge">등록됨</div>
-                    </div>
-                    <div class="wardrobe-item" onclick="alert('🧦 옷 상세정보')">
-                        🧦
-                        <div class="wardrobe-badge">판매중</div>
-                    </div>
-                </div>
-
-                <div class="stat-grid">
-                    <div class="stat-card">
-                        <div class="stat-number">12</div>
-                        <div class="stat-label">수거한 벌수</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">8.5kg</div>
-                        <div class="stat-label">총 무게</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 섹션 5: 마이페이지 -->
-            <div class="section">
-                <div class="profile-box">
-                    <div class="profile-avatar">👤</div>
-                    <div class="profile-name">김환경</div>
-                    <div class="profile-desc">ROOPICK 환경지킴이</div>
-                </div>
-
-                <h3>🌱 환경 기여도</h3>
+    <div class="section">
+      <div class="profile-box">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name">김환경</div>
+        <div class="profile-desc">LOOPICK 환경지킴이 · GOLD 등급</div>
+      </div>
+        <h3>🌱 환경 기여도</h3>
                 <div class="grid" style="margin-bottom: 20px;">
                     <div class="stat-card">
                         <div class="stat-number">8</div>
@@ -908,7 +618,36 @@
                     </div>
                 </div>
 
-                <h3>💰 나의 포인트</h3>
+<h3>🏆 포인트 적립 시스템</h3>
+                <div class="grade-flow">
+                    <div class="grade-step">
+                        <div class="ico">📦</div>
+                        <div class="t">수거 신청</div>
+                        <div class="p">+50P</div>
+                    </div>
+                    <div class="grade-step">
+                        <div class="ico">✅</div>
+                        <div class="t">검수 통과</div>
+                        <div class="p">+50P</div>
+                    </div>
+                    <div class="grade-step">
+                        <div class="ico">🧩</div>
+                        <div class="t">조합·주문</div>
+                        <div class="p">+100P</div>
+                    </div>
+                    <div class="grade-step">
+                        <div class="ico">📝</div>
+                        <div class="t">리뷰 작성</div>
+                        <div class="p">+200P</div>
+                    </div>
+                    <div class="grade-step">
+                        <div class="ico">📲</div>
+                        <div class="t">SNS 공유</div>
+                        <div class="p">+500P</div>
+                    </div>
+                </div>
+
+            <h3>💰 나의 포인트</h3>
                 <div class="points-box">
                     <div class="points-row">
                         <div class="points-label">가용 포인트</div>
@@ -956,52 +695,27 @@
         <div class="bottom-space"></div>
     </div>
 
-    <!-- 바텀 네비게이션 -->
-    <div class="bottom-nav">
-        <div class="nav-item active" onclick="clickNav(0)">
-            <div class="nav-icon">🏠</div>
-            <div>홈</div>
-        </div>
-        <div class="nav-item" onclick="clickNav(1)">
-            <div class="nav-icon">📦</div>
-            <div>수거</div>
-        </div>
-        <div class="nav-item" onclick="clickNav(2)">
-            <div class="nav-icon">✨</div>
-            <div>스튜디오</div>
-        </div>
-        <div class="nav-item" onclick="clickNav(3)">
-            <div class="nav-icon">👗</div>
-            <div>옷장</div>
-        </div>
-        <div class="nav-item" onclick="clickNav(4)">
-            <div class="nav-icon">👤</div>
-            <div>마이</div>
-        </div>
-    </div>
+  <div class="bottom-space"></div>
+</div>
 
-    <script>
-        function show(index) {
-            // 섹션 숨기기
-            document.querySelectorAll('.section').forEach(el => el.classList.remove('show'));
-            // 선택된 섹션 보이기
-            document.querySelectorAll('.section')[index].classList.add('show');
-            
-            // 탭 활성화
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn')[index].classList.add('active');
-            
-            // 네비 활성화
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-item')[index].classList.add('active');
+<div class="bottom-nav">
+  <div class="nav-item active"><div class="nav-icon">🏠</div><div>추천</div></div>
+  <div class="nav-item"><div class="nav-icon">📦</div><div>평가</div></div>
+  <div class="nav-item"><div class="nav-icon">🧩</div><div>파츠</div></div>
+  <div class="nav-item"><div class="nav-icon">👗</div><div>옷장</div></div>
+  <div class="nav-item"><div class="nav-icon">🌱</div><div>마이루프</div></div>
+</div>
 
-            // 스크롤 최상단
-            document.querySelector('.content').scrollTop = 0;
-        }
-
-        function clickNav(index) {
-            show(index);
-        }
-    </script>
+<script>
+function show(index){
+  document.querySelectorAll('.section').forEach(el=>el.classList.remove('show'));
+  document.querySelectorAll('.section')[index].classList.add('show');
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[index].classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item')[index].classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
